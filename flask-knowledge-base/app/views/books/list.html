@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои книги • Flask Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">📚 Мои книги</h1>
+            <div class="books-actions">
+                <a href="{{ url_for('index') }}" class="btn btn-outline">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-danger">
+                    <i class="fas fa-sign-out-alt"></i> Выйти
+                </a>
+            </div>
+        </div>
+
+        <div class="messages">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category == 'error' and 'danger' or category }}">
+                            <i class="fas fa-{{ category == 'success' and 'check-circle' or category == 'error' and 'exclamation-circle' or 'info-circle' }}"></i>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        <!-- Форма добавления книги -->
+        <div class="book-form card">
+            <h2 class="book-form-title"><i class="fas fa-plus-circle"></i> Добавить новую книгу</h2>
+            <form method="post" action="{{ url_for('books.create_book') }}" class="form-row">
+                <div class="form-group">
+                    <label for="title" class="form-label">Название книги</label>
+                    <input type="text" id="title" name="title" class="form-input" required placeholder="Введите название книги">
+                </div>
+                <div class="form-group">
+                    <label for="author" class="form-label">Автор</label>
+                    <input type="text" id="author" name="author" class="form-input" required placeholder="Введите автора">
+                </div>
+                <div class="form-group" style="display: flex; align-items: end;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-book"></i> Добавить книгу
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Форма обновления книги -->
+        <div class="book-form card" style="background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border-color: #10b981;">
+            <h2 class="book-form-title" style="color: #065f46;"><i class="fas fa-sync-alt"></i> Обновить книгу</h2>
+            <form method="post" action="{{ url_for('books.update_book') }}" class="form-row">
+                <div class="form-group">
+                    <label for="book-id" class="form-label">ID книги</label>
+                    <input type="number" id="book-id" name="id" class="form-input" required placeholder="Введите ID книги">
+                </div>
+                <div class="form-group">
+                    <label for="new-title" class="form-label">Новое название</label>
+                    <input type="text" id="new-title" name="new_title" class="form-input" placeholder="Введите новое название">
+                </div>
+                <div class="form-group">
+                    <label for="new-author" class="form-label">Новый автор</label>
+                    <input type="text" id="new-author" name="new_author" class="form-input" placeholder="Введите нового автора">
+                </div>
+                <div class="form-group" style="display: flex; align-items: end;">
+                    <button type="submit" class="btn btn-secondary" style="width: 100%;">
+                        <i class="fas fa-sync-alt"></i> Обновить книгу
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Список книг -->
+        <h2 style="font-size: 1.5rem; margin: 2rem 0 1rem; color: var(--text-color);">📖 Ваша библиотека</h2>
+
+        {% if books %}
+            <div class="books-list">
+                {% for book in books %}
+                    <div class="book-card">
+                        <div class="book-card-header">
+                            <h3 class="book-card-title">{{ book.title }}</h3>
+                            <div class="book-card-author">{{ book.author }}</div>
+                        </div>
+                        <div class="book-card-body">
+                            <div class="book-id">ID: <strong>{{ book.id }}</strong></div>
+                        </div>
+                        <div class="book-card-actions">
+                            <form method="post" action="{{ url_for('books.delete_book', book_id=book.id) }}" style="width: 100%;">
+                                <button type="submit" class="btn btn-danger btn-sm" style="width: 100%;" onclick="return confirm('Вы уверены, что хотите удалить эту книгу?')">
+                                    <i class="fas fa-trash-alt"></i> Удалить
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>Ваша библиотека пуста</h3>
+                <p>Добавьте свою первую книгу, используя форму выше</p>
+                <a href="#" class="btn btn-primary" onclick="document.querySelector('#title').focus(); return false;">
+                    <i class="fas fa-plus"></i> Добавить книгу
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Автофокус на поле названия при загрузке страницы
+            document.getElementById('title').focus();
+
+            // Подсветка формы при наведении
+            const bookCards = document.querySelectorAll('.book-card');
+            bookCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.borderColor = '#6366f1';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.style.borderColor = '#e2e8f0';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

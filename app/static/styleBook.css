@@ -1,0 +1,306 @@
+/* ===== БИБЛИОТЕЧНЫЙ СТИЛЬ ДЛЯ СТРАНИЦЫ КНИГ ===== */
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f8f3e6;
+  background-image: url('image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f8f3e6"/><path d="M0 50 L100 50 M50 0 L50 100" stroke="%23e8e0d1" stroke-width="0.5" opacity="0.3"/></svg>');
+  color: #4a3c30;
+  font-family: 'Crimson Text', serif;
+  padding: 20px;
+  min-height: 100vh;
+  background-attachment: fixed;
+}
+
+.container {
+  max-width: 1000px;  /* Увеличено с 800px */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  color: #5d4037;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+h1:after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: #a57c5b;
+  margin: 12px auto 0;
+}
+
+/* ===== КНИЖНАЯ ПОЛКА ===== */
+.books-shelf {
+  background: #8d6e63;
+  height: 20px;
+  position: relative;
+  margin: 25px 0 15px;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+}
+
+.books-shelf:before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: #6d4c41;
+}
+
+/* ===== СТИЛИ ЭЛЕМЕНТОВ С ТЕКСТУРОЙ БУМАГИ ===== */
+.glass {
+  background-color: #fffaf0;
+  background-image: url('image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23fffaf0" opacity="0.7"/><path d="M0 50 L100 50 M50 0 L50 100" stroke="%23e8e0d1" stroke-width="0.2" opacity="0.2"/></svg>');
+  border: 1px solid #d7ccc8;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  padding: 24px;
+  transition: all 0.3s ease;
+  position: relative;
+  border-radius: 3px;
+}
+
+.glass:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(to right, #a57c5b, #8d6e63, #a57c5b);
+}
+
+.glass:hover {
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  transform: translateY(-2px);
+}
+
+/* ===== ФОРМЫ ===== */
+.book-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;  /* Увеличен gap */
+  align-items: end;
+}
+
+.book-form input {
+  flex: 1;
+  min-width: 160px;  /* Увеличено минимальное значение */
+  padding: 12px 15px;
+  border: 1px solid #bcaaa4;
+  background-color: #fffefb;
+  color: #4a3c30;
+  font-size: 1rem;
+  outline: none;
+  border-radius: 3px;
+  font-family: 'Crimson Text', serif;
+  transition: all 0.2s ease;
+}
+
+.book-form input::placeholder {
+  color: #9e9284;
+  font-style: italic;
+}
+
+.book-form input:focus {
+  border-color: #8d6e63;
+  box-shadow: 0 0 0 2px rgba(141, 110, 99, 0.2);
+  background-color: #fffffd;
+}
+
+/* ===== КНОПКИ В СТИЛЕ КНИЖНЫХ ЗАКЛАДОК ===== */
+.btn {
+  padding: 10px 18px;
+  border: none;
+  background-color: #a57c5b;
+  color: #fffefb;
+  position: relative;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  font-family: 'Libre Baskerville', serif;
+  border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+  min-width: 110px;  /* Увеличена минимальная ширина */
+}
+
+.btn:hover {
+  background-color: #8d6e63;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-add {
+  background-color: #5d4037;
+}
+
+.btn-update {
+  background-color: #4e342e;
+}
+
+.btn-delete {
+  background-color: #795548;
+}
+
+.btn-add:hover, .btn-update:hover, .btn-delete:hover {
+  opacity: 0.9;
+}
+
+/* ===== СПИСОК КНИГ ===== */
+.books-section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+  color: #5d4037;
+  font-weight: 400;
+  font-family: 'Libre Baskerville', serif;
+  position: relative;
+  padding-left: 25px;
+}
+
+.books-section h2:before {
+  content: "📚";
+  position: absolute;
+  left: 0;
+  top: -2px;
+}
+
+.books-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-right: 8px;
+  max-height: 500px;  /* Увеличена максимальная высота */
+  overflow-y: auto;
+}
+
+.book-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  background: linear-gradient(to right, #fffaf0 0%, #f5f0e1 100%);
+  border-left: 4px solid #a57c5b;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  position: relative;
+  border-radius: 0 3px 3px 0;
+}
+
+.book-item:hover {
+  background: linear-gradient(to right, #f8f4e9 0%, #efe9d9 100%);
+  transform: translateX(3px);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.book-item:hover:before {
+  content: "📖";
+  position: absolute;
+  left: -28px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a57c5b;
+  font-size: 1.2rem;
+}
+
+.book-item span {
+  font-size: 1.05rem;
+  font-family: 'Libre Baskerville', serif;
+}
+
+.book-item strong {
+  color: #5d4037;
+  font-weight: 600;
+}
+
+.book-item em {
+  color: #795548;
+  font-style: italic;
+  margin-left: 5px;
+}
+
+/* ===== КНОПКА УДАЛЕНИЯ ===== */
+.delete-form {
+  display: flex;
+  align-items: center;
+  margin-left: 16px;
+}
+
+.btn-delete {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  padding: 0;
+  min-width: auto;
+}
+
+.btn-delete:hover {
+  background-color: #5d4037;
+  transform: scale(1.1);
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+  .container {
+    gap: 20px;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+  .book-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .book-form input,
+  .btn {
+    width: 100%;
+  }
+  .book-item {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .delete-form {
+    margin-left: 0;
+    margin-top: 8px;
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+  .glass {
+    padding: 20px 15px;
+  }
+  .books-shelf {
+    margin: 15px 0 10px;
+  }
+}

@@ -1,0 +1,248 @@
+/* ===== БИБЛИОТЕЧНЫЙ СТИЛЬ ДЛЯ СТРАНИЦ АУТЕНТИФИКАЦИИ ===== */
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Crimson Text', serif;
+    min-height: 100vh;
+    background-color: #f8f3e6;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f8f3e6"/><path d="M0 50 L100 50 M50 0 L50 100" stroke="%23e8e0d1" stroke-width="0.5" opacity="0.3"/></svg>');
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #4a3c30;
+    background-attachment: fixed;
+    position: relative;
+}
+
+body:before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: linear-gradient(to right, #a57c5b, #8d6e63, #a57c5b);
+    z-index: 1000;
+}
+
+.auth-container {
+    max-width: 600px;  /* Увеличено с 450px */
+    width: 100%;
+    margin: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.auth-card {
+    background-color: #fffaf0;
+    background-image: url('image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23fffaf0" opacity="0.7"/><path d="M0 50 L100 50 M50 0 L50 100" stroke="%23e8e0d1" stroke-width="0.2" opacity="0.2"/></svg>');
+    padding: 40px;
+    border: 1px solid #d7ccc8;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border-radius: 3px;
+    position: relative;
+}
+
+.auth-card:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(to right, #a57c5b, #8d6e63, #a57c5b);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.auth-header:after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: #a57c5b;
+    margin: 10px auto 0;
+}
+
+.auth-title {
+    font-size: 1.9rem;
+    font-weight: 400;
+    margin-bottom: 10px;
+    color: #5d4037;
+    font-family: 'Libre Baskerville', serif;
+}
+
+.auth-subtitle {
+    color: #795548;
+    font-size: 1rem;
+    font-style: italic;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #5d4037;
+    font-size: 0.95rem;
+    font-family: 'Libre Baskerville', serif;
+}
+
+.form-input {
+    padding: 12px 15px;
+    border: 1px solid #bcaaa4;
+    border-radius: 3px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    background-color: #fffefb;
+    color: #4a3c30;
+    font-family: 'Crimson Text', serif;
+    width: 100%;  /* Ширина на 100% */
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #8d6e63;
+    box-shadow: 0 0 0 2px rgba(141, 110, 99, 0.2);
+    background-color: #fffffd;
+}
+
+.submit-btn {
+    background-color: #5d4037;
+    color: #fffefb;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 3px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 10px;
+    font-family: 'Libre Baskerville', serif;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+    width: 100%;  /* Ширина на 100% */
+}
+
+.submit-btn:hover {
+    background-color: #4e342e;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+}
+
+.submit-btn:active {
+    transform: translateY(1px);
+}
+
+.auth-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.auth-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border: 1px solid #d7ccc8;
+    font-size: 0.95rem;
+    background-color: #f5f0e1;
+    color: #5d4037;
+    font-family: 'Libre Baskerville', serif;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    min-width: 180px;  /* Увеличена минимальная ширина */
+    justify-content: center;
+}
+
+.auth-link:hover {
+    background-color: #e0d6c8;
+    color: #4a3c30;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    border-color: #bcaaa4;
+}
+
+.auth-link:active {
+    transform: translateY(1px);
+}
+
+.messages {
+    margin-bottom: 20px;
+}
+
+.success, .error, .info {
+    padding: 12px 15px;
+    border-radius: 3px;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    border: 1px solid;
+    border-left: 4px solid #000;
+}
+
+.success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border-color: #c8e6c9;
+    border-left-color: #4caf50;
+}
+
+.error {
+    background-color: #ffebee;
+    color: #c62828;
+    border-color: #ffcdd2;
+    border-left-color: #f44336;
+}
+
+.info {
+    background-color: #e3f2fd;
+    color: #1565c0;
+    border-color: #bbdefb;
+    border-left-color: #2196f3;
+}
+
+/* ===== АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ ===== */
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 30px 20px;
+    }
+    .auth-title {
+        font-size: 1.6rem;
+    }
+    .auth-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .auth-link {
+        width: 100%;
+        justify-content: center;
+    }
+    .form-input {
+        padding: 10px 12px;
+    }
+}
